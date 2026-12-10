@@ -3,6 +3,7 @@ package org.barros.nexoragoalservice.utils;
 import org.barros.nexoragoalservice.model.Goal;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 public final class GoalUtils {
 
@@ -15,4 +16,20 @@ public final class GoalUtils {
                 : BigDecimal.ZERO;
     }
 
+    public static Double getProgressPercentage(Goal goal) {
+        BigDecimal saved = goal.getSavedAmount();
+        BigDecimal target = goal.getTargetAmount();
+
+        if (target.compareTo(BigDecimal.ZERO) == 0) {
+            throw new ArithmeticException("Cannot divide by zero");
+        }
+
+        BigDecimal progress = saved
+                .divide(target, 4, RoundingMode.HALF_UP)
+                .multiply(BigDecimal.valueOf(100));
+
+        return progress.compareTo(BigDecimal.valueOf(100)) < 0
+                ? progress.doubleValue()
+                : 100;
+    }
 }

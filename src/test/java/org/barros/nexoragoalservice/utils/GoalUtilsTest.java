@@ -32,6 +32,43 @@ class GoalUtilsTest {
         assertEquals(0, remaining.compareTo(BigDecimal.ZERO));
     }
 
+    /* FIXME: Refactor target amount to not permit zero or negative value
+     *
+     * Remove this test after
+     */
+    @Test
+    void getProcessPercentage_withTargetAmountEqualsZero_throwException() {
+        Exception exception = assertThrows(ArithmeticException.class, () ->
+            GoalUtils.getProgressPercentage(targetEqualsZero())
+        );
+
+        String expectedMessage = "Cannot divide by zero";
+        String actualMessage = exception.getMessage();
+
+        assertEquals(expectedMessage, actualMessage);
+    }
+
+    @Test
+    void getProgressPercentage_withSavedAmountLessThanTargetAmount_returnsPositiveNumber() {
+        Double progress = GoalUtils.getProgressPercentage(savedLessThanTarget());
+
+        assertEquals(30, progress);
+    }
+
+    @Test
+    void getProgressPercentage_withSavedAmountEqualsTargetAmount_returnsOneHundred() {
+        Double progress = GoalUtils.getProgressPercentage(savedEqualsTarget());
+
+        assertEquals(100, progress);
+    }
+
+    @Test
+    void getProgressPercentage_withSavedAmountMoreThanTargetAmount_returnsOneHundred() {
+        Double progress = GoalUtils.getProgressPercentage(savedMoreThanTarget());
+
+        assertEquals(100, progress);
+    }
+
     private static Goal savedLessThanTarget() {
         return new Goal.builder(GoalID.toGoalID("1-1234567891234"), BigDecimal.valueOf(1000))
                 .savedAmount(BigDecimal.valueOf(300))
@@ -47,6 +84,12 @@ class GoalUtilsTest {
     private static Goal savedMoreThanTarget() {
         return new Goal.builder(GoalID.toGoalID("3-1234567891234"), BigDecimal.valueOf(300))
                 .savedAmount(BigDecimal.valueOf(700))
+                .build();
+    }
+
+    private static Goal targetEqualsZero() {
+        return new Goal.builder(GoalID.toGoalID("4-1234567891234"), BigDecimal.ZERO)
+                .savedAmount(BigDecimal.valueOf(50))
                 .build();
     }
 }
