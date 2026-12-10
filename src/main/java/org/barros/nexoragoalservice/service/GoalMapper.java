@@ -5,6 +5,8 @@ import org.barros.nexoragoalservice.model.Goal;
 import org.barros.nexoragoalservice.model.GoalDTO;
 import org.barros.nexoragoalservice.model.GoalID;
 
+import static org.barros.nexoragoalservice.model.EGoalStatus.*;
+
 
 public final class GoalMapper {
 
@@ -31,5 +33,14 @@ public final class GoalMapper {
                 .savedAmount(goalDTO.getSavedAmount())
                 .status(goalStatus)
                 .build();
+    }
+
+    public static EGoalStatus toEGoalStatus(String status) {
+        return switch (status.trim().toLowerCase()) {
+            case "achieved" -> ACHIEVED;
+            case "in_progress" -> IN_PROGRESS;
+            case "cancelled" -> CANCELLED;
+            default -> throw new IllegalArgumentException("Invalid status: " + status);
+        };
     }
 }

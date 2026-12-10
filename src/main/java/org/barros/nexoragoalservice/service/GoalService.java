@@ -26,7 +26,7 @@ public class GoalService {
     }
 
     public CreateGoalResponseDTO createGoal(GoalDTO goalDTO) {
-        EGoalStatus status = EGoalStatus.toEGoalStatus(goalDTO.getStatus());
+        EGoalStatus status = GoalMapper.toEGoalStatus(goalDTO.getStatus());
         GoalID goalID = generateGoalId();
 
         Goal goal = status != null ?

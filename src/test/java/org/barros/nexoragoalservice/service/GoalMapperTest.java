@@ -1,10 +1,11 @@
-package org.barros.nexoragoalservice.model;
+package org.barros.nexoragoalservice.service;
 
+import org.barros.nexoragoalservice.model.EGoalStatus;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class EGoalStatusTest {
+class GoalMapperTest {
 
     static EGoalStatus expectedAchieved = EGoalStatus.ACHIEVED;
     static EGoalStatus expectedInProgress = EGoalStatus.IN_PROGRESS;
@@ -12,9 +13,9 @@ class EGoalStatusTest {
 
     @Test
     void hasToAcceptUpperCaseInput() {
-        EGoalStatus achievedUpperCaseInput = EGoalStatus.toEGoalStatus("ACHIEVED");
-        EGoalStatus inProgressUpperCaseInput = EGoalStatus.toEGoalStatus("IN_PROGRESS");
-        EGoalStatus cancelledUpperCaseInput = EGoalStatus.toEGoalStatus("CANCELLED");
+        EGoalStatus achievedUpperCaseInput = GoalMapper.toEGoalStatus("ACHIEVED");
+        EGoalStatus inProgressUpperCaseInput = GoalMapper.toEGoalStatus("IN_PROGRESS");
+        EGoalStatus cancelledUpperCaseInput = GoalMapper.toEGoalStatus("CANCELLED");
 
         assertEquals(expectedAchieved, achievedUpperCaseInput);
         assertEquals(expectedInProgress, inProgressUpperCaseInput);
@@ -23,9 +24,9 @@ class EGoalStatusTest {
 
     @Test
     void hasToAcceptLowerCaseInput() {
-        EGoalStatus achievedLowerCaseInput = EGoalStatus.toEGoalStatus("achieved");
-        EGoalStatus inProgressLowerCaseInput = EGoalStatus.toEGoalStatus("in_progress");
-        EGoalStatus cancelledLowerCaseInput = EGoalStatus.toEGoalStatus("cancelled");
+        EGoalStatus achievedLowerCaseInput = GoalMapper.toEGoalStatus("achieved");
+        EGoalStatus inProgressLowerCaseInput = GoalMapper.toEGoalStatus("in_progress");
+        EGoalStatus cancelledLowerCaseInput = GoalMapper.toEGoalStatus("cancelled");
 
         assertEquals(expectedAchieved, achievedLowerCaseInput);
         assertEquals(expectedInProgress, inProgressLowerCaseInput);
@@ -34,9 +35,9 @@ class EGoalStatusTest {
 
     @Test
     void hasToAcceptCapitalLetterInput() {
-        EGoalStatus achievedUpperFirstLetterInput = EGoalStatus.toEGoalStatus("Achieved");
-        EGoalStatus inProgressUpperFirstLetterInput = EGoalStatus.toEGoalStatus("In_Progress");
-        EGoalStatus cancelledUpperFirstLetterInput = EGoalStatus.toEGoalStatus("Cancelled");
+        EGoalStatus achievedUpperFirstLetterInput = GoalMapper.toEGoalStatus("Achieved");
+        EGoalStatus inProgressUpperFirstLetterInput = GoalMapper.toEGoalStatus("In_Progress");
+        EGoalStatus cancelledUpperFirstLetterInput = GoalMapper.toEGoalStatus("Cancelled");
 
         assertEquals(expectedAchieved, achievedUpperFirstLetterInput);
         assertEquals(expectedInProgress, inProgressUpperFirstLetterInput);
@@ -45,9 +46,9 @@ class EGoalStatusTest {
 
     @Test
     void hasToAcceptIntercalatingLetterCaseInput() {
-        EGoalStatus achievedIntercalatingCaseInput = EGoalStatus.toEGoalStatus("aChIeVeD");
-        EGoalStatus inProgressIntercalatingCaseInput = EGoalStatus.toEGoalStatus("iN_pRoGrEsS");
-        EGoalStatus cancelledIntercalatingCaseInput = EGoalStatus.toEGoalStatus("cAnCeLlEd");
+        EGoalStatus achievedIntercalatingCaseInput = GoalMapper.toEGoalStatus("aChIeVeD");
+        EGoalStatus inProgressIntercalatingCaseInput = GoalMapper.toEGoalStatus("iN_pRoGrEsS");
+        EGoalStatus cancelledIntercalatingCaseInput = GoalMapper.toEGoalStatus("cAnCeLlEd");
 
         assertEquals(expectedAchieved, achievedIntercalatingCaseInput);
         assertEquals(expectedInProgress, inProgressIntercalatingCaseInput);
@@ -56,9 +57,9 @@ class EGoalStatusTest {
 
     @Test
     void hasToAcceptTrailingCharactersInInput() {
-        EGoalStatus achievedLeftPadding = EGoalStatus.toEGoalStatus("   achieved");
-        EGoalStatus inProgressRightPadding = EGoalStatus.toEGoalStatus("in_progress   ");
-        EGoalStatus cancelledPadding = EGoalStatus.toEGoalStatus("   cancelled   ");
+        EGoalStatus achievedLeftPadding = GoalMapper.toEGoalStatus("   achieved");
+        EGoalStatus inProgressRightPadding = GoalMapper.toEGoalStatus("in_progress   ");
+        EGoalStatus cancelledPadding = GoalMapper.toEGoalStatus("   cancelled   ");
 
         assertEquals(expectedAchieved, achievedLeftPadding);
         assertEquals(expectedInProgress, inProgressRightPadding);
@@ -69,7 +70,7 @@ class EGoalStatusTest {
     void hasToThrowIllegalArgumentExceptionWhenInvalidArgument() {
         String invalidStatus = "invalidStatusText";
         Exception exception = assertThrows(IllegalArgumentException.class, () -> {
-           EGoalStatus.toEGoalStatus(invalidStatus);
+            GoalMapper.toEGoalStatus(invalidStatus);
         });
 
         String exceptedMessage = "Invalid status: " + invalidStatus;
