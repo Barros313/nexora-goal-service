@@ -13,11 +13,11 @@ public class CreateGoalResponseDTO {
 
     private BigDecimal remainingAmount;
 
-    private Long progressPercentage;
+    private Double progressPercentage;
 
     private String status;
 
-    public CreateGoalResponseDTO(String goalId, BigDecimal targetAmount, BigDecimal savedAmount, BigDecimal remainingAmount, Long progressPercentage, String status) {
+    public CreateGoalResponseDTO(String goalId, BigDecimal targetAmount, BigDecimal savedAmount, BigDecimal remainingAmount, Double progressPercentage, String status) {
         this.goalId = goalId;
         this.targetAmount = targetAmount;
         this.savedAmount = savedAmount;
@@ -61,11 +61,11 @@ public class CreateGoalResponseDTO {
         this.remainingAmount = remainingAmount;
     }
 
-    public Long getProgressPercentage() {
+    public Double getProgressPercentage() {
         return progressPercentage;
     }
 
-    public void setProgressPercentage(Long progressPercentage) {
+    public void setProgressPercentage(Double progressPercentage) {
         this.progressPercentage = progressPercentage;
     }
 
