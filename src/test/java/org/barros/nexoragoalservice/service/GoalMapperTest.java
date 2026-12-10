@@ -7,10 +7,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class GoalMapperTest {
 
-    static EGoalStatus expectedAchieved = EGoalStatus.ACHIEVED;
-    static EGoalStatus expectedInProgress = EGoalStatus.IN_PROGRESS;
-    static EGoalStatus expectedCancelled = EGoalStatus.CANCELLED;
-
     @Test
     void hasToAcceptUpperCaseInput() {
         EGoalStatus achievedUpperCaseInput = GoalMapper.toEGoalStatus("ACHIEVED");
@@ -78,4 +74,8 @@ class GoalMapperTest {
 
         assertTrue(actualMessage.contains(exceptedMessage));
     }
+
+    private final static EGoalStatus expectedAchieved = EGoalStatus.ACHIEVED;
+    private final static EGoalStatus expectedInProgress = EGoalStatus.IN_PROGRESS;
+    private final static EGoalStatus expectedCancelled = EGoalStatus.CANCELLED;
 }
