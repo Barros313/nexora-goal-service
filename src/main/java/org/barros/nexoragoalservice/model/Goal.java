@@ -5,13 +5,13 @@ import java.util.Objects;
 
 public class Goal {
 
-    private GoalID goalId;
+    private final GoalID goalId;
 
-    private BigDecimal targetAmount;
+    private final TargetAmount targetAmount;
 
-    private BigDecimal savedAmount;
+    private final SavedAmount savedAmount;
 
-    private EGoalStatus status;
+    private final EGoalStatus status;
 
     private Goal(builder builder) {
         this.goalId = builder.goalId;
@@ -24,11 +24,11 @@ public class Goal {
         return goalId;
     }
 
-    public BigDecimal getTargetAmount() {
+    public TargetAmount getTargetAmount() {
         return targetAmount;
     }
 
-    public BigDecimal getSavedAmount() {
+    public SavedAmount getSavedAmount() {
         return savedAmount;
     }
 
@@ -36,19 +36,29 @@ public class Goal {
         return status;
     }
 
+    private static TargetAmount toTargetAmount(BigDecimal value) {
+        return new TargetAmount(value);
+    }
+
+    private static SavedAmount toSavedAmount(BigDecimal value) {
+        return new SavedAmount(value);
+    }
+
     public static class builder {
-        private GoalID goalId;
-        private BigDecimal targetAmount;
-        private BigDecimal savedAmount;
+        private final GoalID goalId;
+        private final TargetAmount targetAmount;
+        private SavedAmount savedAmount;
         private EGoalStatus status;
 
         public builder(GoalID goalId, BigDecimal targetAmount) {
             this.goalId = goalId;
-            this.targetAmount = targetAmount;
+            this.targetAmount = toTargetAmount(targetAmount);
         }
 
         public builder savedAmount(BigDecimal savedAmount) {
-            this.savedAmount = Objects.requireNonNullElseGet(savedAmount, () -> BigDecimal.valueOf(0));
+            this.savedAmount = toSavedAmount(
+                    Objects.requireNonNullElseGet(savedAmount, () -> BigDecimal.valueOf(0))
+            );
             return this;
         }
 

@@ -8,6 +8,10 @@ public class SavedAmount extends GoalAmount {
         super(validate(saved, target, remaining));
     }
 
+    public SavedAmount(BigDecimal value) {
+        super(value);
+    }
+
     private static BigDecimal validate(BigDecimal saved, BigDecimal target, BigDecimal remaining) {
         BigDecimal savedPlusRemaining = saved.add(remaining);
 
