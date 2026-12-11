@@ -32,7 +32,7 @@ public class GoalController {
     public ResponseEntity<CreateGoalResponseDTO> createGoal(GoalDTO goalDTO) {
         CreateGoalResponseDTO createGoalResponseDTO = this.goalService.createGoal(goalDTO);
 
-        URI location = URI.create("/goal/" + createGoalResponseDTO.getGoalId());
+        URI location = URI.create("/goal/" + createGoalResponseDTO.goalId());
 
         return ResponseEntity.created(location).body(createGoalResponseDTO);
     }
