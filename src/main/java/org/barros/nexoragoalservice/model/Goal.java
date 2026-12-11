@@ -1,8 +1,11 @@
 package org.barros.nexoragoalservice.model;
 
+import org.springframework.data.mongodb.core.mapping.Document;
+
 import java.math.BigDecimal;
 import java.util.Objects;
 
+@Document(collection = "goals")
 public class Goal {
 
     private final GoalID goalId;
